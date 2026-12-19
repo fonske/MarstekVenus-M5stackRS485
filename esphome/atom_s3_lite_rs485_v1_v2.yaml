@@ -2,7 +2,7 @@ substitutions:
   name: marstek-m1    ## change name to marstek-m2 or marstek-m3 for more batterys
   friendly_name: Marstek m1  ## change name to marstek m2 or marstek m3 for more batterys
 
-## Version 1.43 - fixed alarm bitmasks (0x16/0x32/0x64 -> 0x10/0x20/0x40); removed deprecated skip_updates and register_count; split polling over fast/medium/slow controllers
+## Version 1.43 - added cycle counter; fixed alarm bitmasks (0x16/0x32/0x64 -> 0x10/0x20/0x40); removed deprecated skip_updates and register_count; split polling over fast/medium/slow controllers
 ## Version 1.42 - fixed led strip warning and modbus command throttle warning.
 esphome:
   name: ${name}
@@ -1062,6 +1062,21 @@ sensor:
     web_server:
       sorting_group_id: Info
       sorting_weight: 14
+
+  - name: "Cycle Counter"   # from V3 config; register 34003 may not exist on V1/V2 firmware
+    id: cycle_counter
+    icon: mdi:chart-bar
+    platform: modbus_controller
+    modbus_controller_id: mt_slow
+    register_type: holding
+    address: 34003
+    value_type: U_WORD
+    accuracy_decimals: 0
+    state_class: measurement
+    unit_of_measurement: ""
+    web_server:
+      sorting_group_id: Info
+      sorting_weight: 15
 
   - name: "Daily Charging Energy"
     id: daily_charging_energy
