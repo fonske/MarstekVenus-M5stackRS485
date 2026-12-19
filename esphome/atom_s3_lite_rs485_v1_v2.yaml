@@ -2,7 +2,7 @@ substitutions:
   name: marstek-m1    ## change name to marstek-m2 or marstek-m3 for more batterys
   friendly_name: Marstek m1  ## change name to marstek m2 or marstek m3 for more batterys
 
-## Version 1.43 - removed deprecated skip_updates and register_count; split polling over fast/medium/slow controllers
+## Version 1.43 - fixed alarm bitmasks (0x16/0x32/0x64 -> 0x10/0x20/0x40); removed deprecated skip_updates and register_count; split polling over fast/medium/slow controllers
 ## Version 1.42 - fixed led strip warning and modbus command throttle warning.
 esphome:
   name: ${name}
@@ -394,7 +394,7 @@ binary_sensor:
     modbus_controller_id: mt
     register_type: holding
     address: 36000
-    bitmask: 0x16
+    bitmask: 0x10
 
   - platform: modbus_controller
     name: "Output Overcurrent Warning"
@@ -403,7 +403,7 @@ binary_sensor:
     modbus_controller_id: mt
     register_type: holding
     address: 36000
-    bitmask: 0x32
+    bitmask: 0x20
 
   - platform: modbus_controller
     name: "Abnormal Line Sequence Detection"
@@ -412,7 +412,7 @@ binary_sensor:
     modbus_controller_id: mt
     register_type: holding
     address: 36000
-    bitmask: 0x64
+    bitmask: 0x40
 
   - platform: modbus_controller
     name: "Wifi Abnormal"
@@ -493,7 +493,7 @@ binary_sensor:
     modbus_controller_id: mt
     register_type: holding
     address: 36100
-    bitmask: 0x16
+    bitmask: 0x10
 
   - platform: modbus_controller
     name: "Current Dcover"
@@ -502,7 +502,7 @@ binary_sensor:
     modbus_controller_id: mt
     register_type: holding
     address: 36100
-    bitmask: 0x32
+    bitmask: 0x20
 
   - platform: modbus_controller
     name: "Voltage Dcover"
@@ -511,7 +511,7 @@ binary_sensor:
     modbus_controller_id: mt
     register_type: holding
     address: 36100
-    bitmask: 0x64
+    bitmask: 0x40
 
   - platform: modbus_controller
     name: "BAT overvoltage"
@@ -556,7 +556,7 @@ binary_sensor:
     modbus_controller_id: mt
     register_type: holding
     address: 36101
-    bitmask: 0x16
+    bitmask: 0x10
 
   - platform: modbus_controller
     name: "BMS protect"
@@ -565,7 +565,7 @@ binary_sensor:
     modbus_controller_id: mt
     register_type: holding
     address: 36101
-    bitmask: 0x32
+    bitmask: 0x20
 
 ## Push button on top of Atom S3 lite
 ## Short push = led On or Off
